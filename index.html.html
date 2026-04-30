@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>stickerie.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF6F2;
+    --brown: #2C1A0E;
+    --brown-dark: #3B2010;
+    --pink: #E8927C;
+    --pink-light: #F5D5CC;
+    --tan: #C8B99A;
+    --tan-light: #E8DDD0;
+    --purple: #7B2D8B;
+    --orange: #E8A030;
+    --text: #2C1A0E;
+    --muted: #8A7060;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--text); overflow-x:hidden; }
+
+  /* NAVBAR */
+  nav { position:sticky; top:0; z-index:100; background:var(--cream); border-bottom:1px solid var(--tan-light); padding:0 5%; display:flex; align-items:center; justify-content:space-between; height:64px; gap:16px; }
+  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); flex-shrink:0; }
+  .logo-icon { width:36px; height:36px; background:var(--pink); border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; color:white; font-size:14px; }
+  .logo-text { font-weight:600; font-size:1.2rem; letter-spacing:-0.5px; }
+  .logo-text span { color:var(--pink); }
+
+  .nav-pills { display:flex; gap:8px; align-items:center; }
+  .nav-pill { background:none; border:1.5px solid var(--tan); color:var(--text); padding:7px 20px; border-radius:50px; font-size:0.85rem; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; white-space:nowrap; }
+  .nav-pill:hover { border-color:var(--brown); background:var(--tan-light); }
+  .nav-pill.ativo { background:var(--brown); color:white; border-color:var(--brown); }
+
+  .nav-right { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .btn-lang { border:1.5px solid var(--tan); background:none; padding:4px 12px; border-radius:20px; font-size:0.8rem; cursor:pointer; font-family:'DM Sans',sans-serif; color:var(--text); }
+  .btn-sacola { background:var(--brown); color:white; border:none; padding:8px 18px; border-radius:24px; font-size:0.85rem; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; white-space:nowrap; }
+  .nav-fav { font-size:1rem; cursor:pointer; }
+
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+  .hamburger span { display:block; width:24px; height:2px; background:var(--brown); border-radius:2px; }
+
+  .mobile-menu { display:none; position:fixed; top:64px; left:0; right:0; background:var(--cream); border-bottom:1px solid var(--tan-light); padding:16px 5%; z-index:99; flex-direction:column; gap:0; box-shadow:0 8px 24px rgba(44,26,14,0.1); }
+  .mobile-menu.open { display:flex; }
+  .mobile-menu a { text-decoration:none; color:var(--text); font-size:1rem; font-weight:500; padding:14px 0; border-bottom:1px solid var(--tan-light); display:block; }
+
+  /* TICKER */
+  .ticker-wrap { background:var(--brown); color:white; overflow:hidden; padding:10px 0; }
+  .ticker { display:flex; gap:60px; white-space:nowrap; animation:ticker 28s linear infinite; }
+  .ticker span { font-size:0.8rem; font-weight:500; letter-spacing:0.05em; }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* PAGES */
+  .page { display:none; }
+  .page.active { display:block; }
+
+  /* HERO */
+  .hero { padding:60px 5%; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; min-height:80vh; }
+  .hero-badge { font-size:0.7rem; font-weight:600; letter-spacing:0.12em; color:var(--pink); text-transform:uppercase; margin-bottom:16px; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.8rem,6vw,4.5rem); font-weight:900; line-height:1.05; color:var(--brown); margin-bottom:20px; }
+  .hero h1 em { font-style:italic; color:var(--pink); }
+  .hero-sub { font-size:0.95rem; color:var(--muted); line-height:1.6; margin-bottom:32px; max-width:420px; }
+  .hero-btns { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn-primary { background:var(--brown); color:white; border:none; padding:14px 24px; border-radius:50px; font-size:0.9rem; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:transform 0.2s,background 0.2s; white-space:nowrap; }
+  .btn-primary:hover { transform:translateY(-2px); background:var(--brown-dark); }
+  .btn-outline { background:none; color:var(--brown); border:2px solid var(--brown); padding:14px 24px; border-radius:50px; font-size:0.9rem; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; white-space:nowrap; }
+  .btn-outline:hover { background:var(--brown); color:white; }
+  .hero-visual { display:flex; justify-content:center; align-items:center; }
+  .sticker-preview { background:var(--pink-light); border-radius:24px; padding:30px; width:100%; max-width:420px; min-height:380px; background-image:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(232,146,124,0.08) 10px,rgba(232,146,124,0.08) 20px); display:flex; flex-direction:column; gap:14px; align-items:flex-start; justify-content:center; }
+  .sticker-tag { display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:50px; font-weight:700; font-size:0.9rem; white-space:nowrap; transition:transform 0.2s; cursor:default; }
+  .sticker-tag:hover { transform:rotate(-2deg) scale(1.04); }
+  .st-blue { background:#4A7DB5; color:white; }
+  .st-dark { background:var(--brown); color:white; }
+  .st-outline { background:white; color:var(--brown); border:2px solid var(--brown); }
+  .st-pink { background:var(--pink); color:white; }
+  .st-cream { background:var(--cream); color:var(--brown); border:1.5px solid var(--tan); }
+  .st-sm { font-size:0.78rem; padding:7px 14px; }
+
+  /* SECTIONS */
+  section { padding:70px 5%; }
+  .section-badge { font-size:0.7rem; font-weight:600; letter-spacing:0.12em; color:var(--pink); text-transform:uppercase; margin-bottom:12px; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,3rem); font-weight:900; color:var(--brown); line-height:1.1; margin-bottom:16px; }
+  .section-title em { font-style:italic; color:var(--pink); }
+  .section-title .dot { color:var(--pink); }
+
+  .pack-builder { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+  .pack-info p { font-size:0.95rem; color:var(--muted); line-height:1.6; margin-bottom:28px; }
+  .pack-stats { display:flex; gap:28px; flex-wrap:wrap; }
+  .pack-stat strong { display:block; font-size:1.3rem; font-weight:700; color:var(--brown); }
+  .pack-stat span { font-size:0.75rem; color:var(--muted); }
+  .pack-preview-card { background:var(--tan-light); border-radius:20px; padding:28px; }
+  .card-label { font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-bottom:10px; font-weight:600; }
+  .card-h3 { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; margin-bottom:18px; display:flex; align-items:center; gap:10px; }
+  .card-stickers { display:flex; flex-direction:column; gap:10px; }
+
+  .lines-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:40px; }
+  .line-card { border-radius:18px; padding:24px; }
+  .lc-beige { background:var(--tan-light); } .lc-pink { background:#F0D5CC; } .lc-yellow { background:#F5EAD0; } .lc-dark { background:var(--brown); color:white; }
+  .line-dots { display:flex; gap:6px; margin-bottom:16px; }
+  .dc { width:12px; height:12px; border-radius:50%; }
+  .line-cat { font-size:0.65rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px; opacity:0.7; }
+  .line-name { font-size:1.2rem; font-weight:700; line-height:1.1; margin-bottom:8px; text-transform:uppercase; }
+  .line-desc { font-size:0.78rem; opacity:0.7; line-height:1.4; margin-bottom:16px; }
+  .line-emojis { font-size:1.4rem; letter-spacing:4px; }
+
+  .steps-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:30px; margin-top:40px; }
+  .step { border-top:2px solid var(--brown); padding-top:24px; }
+  .step-num { font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:700; color:var(--pink); margin-bottom:12px; }
+  .step h4 { font-size:1rem; font-weight:700; margin-bottom:8px; color:var(--brown); }
+  .step p { font-size:0.85rem; color:var(--muted); line-height:1.5; }
+
+  .bundle-section { background:var(--brown); color:white; border-radius:24px; margin:0 5%; padding:60px 5%; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  .bundle-badge { font-size:0.7rem; font-weight:600; letter-spacing:0.12em; color:var(--pink); text-transform:uppercase; margin-bottom:16px; }
+  .bundle-section h2 { font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:900; line-height:1.05; margin-bottom:16px; }
+  .bundle-section > div > p { font-size:0.9rem; opacity:0.75; line-height:1.6; margin-bottom:28px; }
+  .bundle-price { display:flex; align-items:baseline; gap:14px; margin-bottom:28px; flex-wrap:wrap; }
+  .main-price { font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:var(--pink); }
+  .old-price { font-size:1rem; text-decoration:line-through; opacity:0.5; }
+  .btn-bundle { background:var(--pink); color:white; border:none; padding:14px 28px; border-radius:50px; font-size:0.95rem; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:transform 0.2s; }
+  .btn-bundle:hover { transform:translateY(-2px); }
+  .bundle-emojis { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; font-size:2.5rem; }
+  .bundle-count { font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:var(--pink); text-align:center; width:100%; }
+  .bundle-count small { font-size:0.8rem; display:block; letter-spacing:0.1em; text-transform:uppercase; }
+
+  /* CATALOG */
+  .catalog-hero { padding:60px 5% 30px; }
+  .catalog-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,5vw,4rem); font-weight:900; color:var(--brown); margin-bottom:12px; }
+  .catalog-hero p { font-size:0.95rem; color:var(--muted); max-width:600px; line-height:1.6; margin-bottom:32px; }
+
+  .catalog-filters { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; padding:0 5%; }
+  .search-box { display:flex; align-items:center; gap:8px; background:white; border:1.5px solid var(--tan-light); border-radius:50px; padding:8px 18px; flex:1; min-width:200px; max-width:380px; }
+  .search-box input { border:none; outline:none; font-family:'DM Sans',sans-serif; font-size:0.85rem; color:var(--text); background:none; width:100%; }
+  .search-box input::placeholder { color:var(--muted); }
+
+  .filter-tags { display:flex; gap:8px; flex-wrap:wrap; padding:0 5%; margin-bottom:32px; }
+  .filter-tag { border:1.5px solid var(--tan); background:none; padding:6px 16px; border-radius:50px; font-size:0.78rem; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; color:var(--text); display:flex; align-items:center; gap:6px; transition:all 0.2s; white-space:nowrap; }
+  .filter-tag.active { background:var(--brown); color:white; border-color:var(--brown); }
+  .filter-tag:hover:not(.active) { border-color:var(--brown); }
+  .fdot { width:7px; height:7px; border-radius:50%; }
+
+  .packs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; padding:0 5% 80px; }
+  .pack-card { background:white; border-radius:18px; overflow:hidden; transition:transform 0.25s,box-shadow 0.25s; box-shadow:0 2px 8px rgba(44,26,14,0.06); }
+  .pack-card:hover { transform:translateY(-4px); box-shadow:0 12px 30px rgba(44,26,14,0.12); }
+
+  .pack-thumb { padding:22px; position:relative; min-height:195px; display:flex; flex-direction:column; gap:9px; justify-content:center; }
+  .bg-beige{background:#E8DDD0} .bg-pink{background:#F5D5CC} .bg-yellow{background:#F5EAD0}
+  .bg-purple{background:#7B2D8B} .bg-purple2{background:#9B3DB8} .bg-blue{background:#D0E4F5}
+  .bg-green{background:#D5EAD8} .bg-red{background:#F5D5D5} .bg-dark{background:#2C2C3E}
+  .bg-teal{background:#C8E8E8} .bg-brown2{background:#C8A88A} .bg-navy{background:#1A2C4E}
+  .bg-rose{background:#F0C8D8} .bg-sage{background:#C8D8C0} .bg-peach{background:#F8D8C0} .bg-lavender{background:#E0D0F0}
+
+  .pack-badge { position:absolute; top:12px; right:12px; background:white; border-radius:20px; padding:3px 10px; font-size:0.7rem; font-weight:600; color:var(--brown); box-shadow:0 2px 6px rgba(0,0,0,0.08); }
+  .pack-fav { position:absolute; top:12px; left:12px; width:28px; height:28px; background:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.8rem; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.08); border:none; transition:transform 0.15s; }
+  .pack-fav:hover { transform:scale(1.15); }
+  .fav-light { background:rgba(255,255,255,0.25); color:white; }
+
+  .stk { display:inline-flex; align-items:center; padding:7px 13px; border-radius:50px; font-weight:700; font-size:0.78rem; white-space:nowrap; }
+  .stk-row { display:flex; gap:7px; align-items:center; flex-wrap:wrap; }
+  .muted { font-size:0.72rem; color:var(--muted); }
+  .muted-w { font-size:0.72rem; color:rgba(255,255,255,0.7); }
+
+  .pack-bottom { padding:14px 16px; border-top:1px solid var(--tan-light); }
+  .pack-line { font-size:0.62rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:5px; }
+  .pl-ls{color:#4A7DB5} .pl-bt{color:#E8927C} .pl-fd{color:#8A7060} .pl-ft{color:#E8A030} .pl-cb{color:#7B2D8B} .pl-pr{color:#2C6E49}
+  .pack-name-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .pack-name { font-size:1.05rem; font-weight:700; color:var(--brown); }
+  .pack-price { font-size:0.95rem; font-weight:700; color:var(--brown); }
+  .pack-actions { display:flex; gap:8px; }
+  .btn-ver { flex:1; background:none; border:1.5px solid var(--tan); padding:8px; border-radius:50px; font-size:0.78rem; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; color:var(--text); transition:all 0.2s; }
+  .btn-ver:hover { border-color:var(--brown); }
+  .btn-add { flex:1.5; background:var(--brown); color:white; border:none; padding:8px; border-radius:50px; font-size:0.78rem; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:background 0.2s; }
+  .btn-add:hover { background:var(--brown-dark); }
+
+  footer { background:var(--brown); color:white; padding:60px 5% 30px; margin-top:80px; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:50px; }
+  .footer-brand-name { font-weight:600; font-size:1.4rem; color:white; margin-bottom:14px; }
+  .footer-brand-name span { color:var(--pink); }
+  .footer-brand p { font-size:0.85rem; opacity:0.65; line-height:1.6; margin-bottom:12px; }
+  .footer-col h5 { font-size:0.65rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; opacity:0.5; margin-bottom:16px; }
+  .footer-col a { display:block; color:white; text-decoration:none; font-size:0.9rem; opacity:0.8; margin-bottom:10px; transition:opacity 0.2s; }
+  .footer-col a:hover { opacity:1; }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,0.1); padding-top:24px; display:flex; justify-content:space-between; font-size:0.78rem; opacity:0.5; flex-wrap:wrap; gap:10px; }
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .nav-pills{display:none}
+    .hamburger{display:flex}
+    .hero{grid-template-columns:1fr;padding:40px 5%;min-height:auto;gap:30px}
+    .pack-builder{grid-template-columns:1fr;gap:30px}
+    .lines-grid{grid-template-columns:repeat(2,1fr)}
+    .steps-grid{grid-template-columns:repeat(2,1fr)}
+    .bundle-section{grid-template-columns:1fr;margin:0 4%;padding:40px 6%}
+    .bundle-emojis{display:none}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+    .packs-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  }
+  @media(max-width:600px){
+    nav{padding:0 4%;height:58px}
+    .mobile-menu{top:58px}
+    .btn-lang,.nav-fav{display:none}
+    .hero h1{font-size:2.2rem}
+    .sticker-preview{min-height:260px;padding:20px}
+    .lines-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .steps-grid{grid-template-columns:1fr 1fr;gap:16px}
+    .packs-grid{grid-template-columns:1fr;padding:0 4% 60px}
+    .filter-tags{padding:0 4%}
+    .catalog-filters{padding:0 4%}
+    .catalog-hero{padding:36px 4% 16px}
+    section{padding:50px 4%}
+    .footer-grid{grid-template-columns:1fr}
+    .footer-bottom{flex-direction:column}
+    .bundle-section{margin:0 4%;padding:36px 5%}
+    .btn-sacola{font-size:0.78rem;padding:7px 12px}
+  }
+  @media(max-width:400px){
+    .hero h1{font-size:1.9rem}
+    .hero-btns{flex-direction:column}
+    .lines-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="logo" href="#" onclick="navegar('home')">
+    <div class="logo-icon">s</div>
+    <span class="logo-text">stickerie<span>.</span></span>
+  </a>
+
+  <div class="nav-pills">
+    <button class="nav-pill ativo" id="pill-home" onclick="navegar('home')">Home</button>
+    <button class="nav-pill" id="pill-catalogo" onclick="navegar('catalogo')">Catálogo</button>
+    <button class="nav-pill" id="pill-faq" onclick="navegar('faq')">FAQ</button>
+  </div>
+
+  <div class="nav-right">
+    <button class="btn-lang">PT</button>
+    <span class="nav-fav">♡ 0</span>
+    <button class="btn-sacola">Sacola (0)</button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="navegar('home');toggleMenu()">🏠 Home</a>
+  <a href="#" onclick="navegar('catalogo');toggleMenu()">🛍️ Catálogo</a>
+  <a href="#" onclick="navegar('sobre');toggleMenu()">💌 Sobre</a>
+  <a href="#" onclick="navegar('faq');toggleMenu()">❓ FAQ</a>
+</div>
+
+<!-- ======== HOME ======== -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-badge">Nova Coleção · Abril 2026</p>
+      <h1>Stickers que <em>contam</em> sua história.</h1>
+      <p class="hero-sub">300+ stickers tipográficos para Stories e Reels. Fundo transparente, prontos pra grudar em qualquer foto. Em PT e EN.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="navegar('catalogo')">Ver pacotes →</button>
+        <button class="btn-outline">Bundle completo</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="sticker-preview">
+        <div style="text-align:right;font-size:0.8rem;color:#8A7060;margin-bottom:4px">fresh nails 💅</div>
+        <span class="sticker-tag st-blue">good morning ✨</span>
+        <div style="align-self:flex-end"><span class="sticker-tag st-dark st-sm">beat face 💄</span></div>
+        <span class="sticker-tag st-outline">HORA DO CAFÉ ☕</span>
+        <div style="display:flex;gap:12px;align-items:center">
+          <span class="sticker-tag st-cream st-sm">vida boa 🌸</span>
+          <span class="sticker-tag st-pink">OOTD 📸</span>
+        </div>
+        <div style="align-self:center;margin-top:8px">
+          <span class="sticker-tag st-dark">personagem principal 🎬</span>
+        </div>
+        <div style="text-align:center;font-size:0.7rem;color:#C8B99A">[your photo here]</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>7 categorias ✦ PT + EN ✦ fundo transparente ✦ R$9,99 por pack ✦ download imediato ✦ 300+ stickers ✦ 7 categorias ✦ PT + EN ✦ fundo transparente ✦ R$9,99 por pack ✦ download imediato ✦ 300+ stickers ✦ </span>
+    </div>
+  </div>
+
+  <section>
+    <div class="pack-builder">
+      <div class="pack-info">
+        <p class="section-badge">Experimente</p>
+        <h2 class="section-title">Monte seu pack <em>do seu jeito</em><span class="dot">.</span></h2>
+        <p>Cada categoria vem com 20–30 stickers prontos em PT e EN. Escolha seus favoritos ou compre o bundle completo.</p>
+        <div class="pack-stats">
+          <div class="pack-stat"><strong>20–30</strong><span>stickers</span></div>
+          <div class="pack-stat"><strong>800px</strong><span>PNG hi-res</span></div>
+          <div class="pack-stat"><strong>R$9,99</strong><span>por pack</span></div>
+        </div>
+      </div>
+      <div class="pack-preview-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div><div class="card-label">Lifestyle</div><div class="card-h3">☀️ Bom Dia</div></div>
+          <button class="btn-ver" onclick="navegar('catalogo')" style="white-space:nowrap">Ver completo →</button>
+        </div>
+        <div class="card-stickers">
+          <span class="sticker-tag st-blue" style="font-size:0.85rem;padding:9px 16px">good morning</span>
+          <span style="font-size:0.82rem;color:var(--muted)">bom dia ☀️ · rise & shine</span>
+          <span class="sticker-tag st-outline" style="font-size:0.8rem;padding:8px 16px">ROTINA DA MANHÃ 🌿</span>
+          <span class="sticker-tag st-dark" style="font-size:0.82rem;padding:9px 16px">hoje vai ser incrível</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:40px">
+      <div><p class="section-badge">Universo stickerie</p><h2 class="section-title">Cada linha tem sua paleta<span class="dot">.</span></h2></div>
+      <button class="btn-outline" onclick="navegar('catalogo')" style="align-self:flex-end">Ver tudo →</button>
+    </div>
+    <div class="lines-grid">
+      <div class="line-card lc-beige">
+        <div class="line-dots"><div class="dc" style="background:#4A7DB5"></div><div class="dc" style="background:white;border:1px solid var(--tan)"></div><div class="dc" style="background:var(--brown)"></div></div>
+        <div class="line-cat">7 Cat.</div><div class="line-name">Lifestyle</div>
+        <div class="line-desc">Rotina, descanso e os pequenos rituais</div>
+        <div class="line-emojis">☀️ 📺 🎵 📚 🐾 💬 💕</div>
+      </div>
+      <div class="line-card lc-pink">
+        <div class="line-dots"><div class="dc" style="background:var(--pink)"></div><div class="dc" style="background:#C8A060"></div><div class="dc" style="background:var(--brown)"></div></div>
+        <div class="line-cat">1 Cat.</div><div class="line-name">Beauty & Look</div>
+        <div class="line-desc">Make, look e autocuidado com glow</div>
+        <div class="line-emojis">💄 👗 💅</div>
+      </div>
+      <div class="line-card lc-yellow">
+        <div class="line-dots"><div class="dc" style="background:var(--brown)"></div><div class="dc" style="background:var(--orange)"></div><div class="dc" style="background:var(--brown)"></div></div>
+        <div class="line-cat" style="color:var(--orange)">2 Cat.</div><div class="line-name" style="color:var(--orange)">Food & Drink</div>
+        <div class="line-desc" style="color:var(--orange)">Café, brunch, doces e a dieta possível</div>
+        <div class="line-emojis">☕ 🍰 🥗</div>
+      </div>
+      <div class="line-card lc-dark">
+        <div class="line-dots"><div class="dc" style="background:#E05A30"></div><div class="dc" style="background:rgba(255,255,255,0.4)"></div><div class="dc" style="background:white"></div></div>
+        <div class="line-cat">1 Cat.</div><div class="line-name">Fitness</div>
+        <div class="line-desc">Suor, PRs e a rotina que move.</div>
+        <div class="line-emojis">💪 🔥</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-badge">Simples</p>
+    <h2 class="section-title">Como funciona<span class="dot">.</span></h2>
+    <div class="steps-grid">
+      <div class="step"><div class="step-num">01</div><h4>Escolha o pack</h4><p>Navegue por categoria ou compre o bundle completo.</p></div>
+      <div class="step"><div class="step-num">02</div><h4>Pague & baixe</h4><p>Pix, cartão ou PayPal. ZIP no seu email em segundos.</p></div>
+      <div class="step"><div class="step-num">03</div><h4>Cole nos Stories</h4><p>Abra o Insta, adicione foto, importe sticker, posicione.</p></div>
+      <div class="step"><div class="step-num">04</div><h4>Repita</h4><p>Use em quantos posts quiser. Sem limite, sem expiração.</p></div>
+    </div>
+  </section>
+
+  <div class="bundle-section">
+    <div>
+      <p class="bundle-badge">Bundle Completo · Economize 50%</p>
+      <h2>Tudo. Em um pack só.</h2>
+      <p>Todas as categorias, 300+ stickers tipográficos. PT e EN. Updates grátis pra sempre.</p>
+      <div class="bundle-price">
+        <span class="main-price">R$ 50</span>
+        <span class="old-price">R$ 100</span>
+      </div>
+      <button class="btn-bundle">Quero o bundle completo →</button>
+    </div>
+    <div class="bundle-emojis">
+      <div class="bundle-count">300+ <small>stickers</small></div>
+      🎨 💄 ☕ 🎂 💪 📚 🐾 🎵
+    </div>
+  </div>
+  <div style="height:80px"></div>
+</div>
+
+<!-- ======== CATÁLOGO ======== -->
+<div id="page-catalogo" class="page">
+  <div class="catalog-hero">
+    <p class="section-badge">Catálogo Completo</p>
+    <h1>Todos os packs<span style="color:var(--pink)">.</span></h1>
+    <p>300+ stickers tipográficos em PT e EN. Escolha por categoria ou compre tudo no bundle.</p>
+  </div>
+
+  <div class="catalog-filters">
+    <div class="search-box">
+      <span style="color:var(--muted)">🔍</span>
+      <input type="text" placeholder="Buscar categoria, vibe..." oninput="filtrarBusca(this.value)">
+    </div>
+  </div>
+
+  <div class="filter-tags">
+    <button class="filter-tag active" onclick="filtrarCat('todas',this)">Todas</button>
+    <button class="filter-tag" onclick="filtrarCat('ls',this)"><div class="fdot" style="background:#4A7DB5"></div>Lifestyle</button>
+    <button class="filter-tag" onclick="filtrarCat('bt',this)"><div class="fdot" style="background:#E8927C"></div>Beauty & Look</button>
+    <button class="filter-tag" onclick="filtrarCat('fd',this)"><div class="fdot" style="background:#E8A030"></div>Food & Drink</button>
+    <button class="filter-tag" onclick="filtrarCat('ft',this)"><div class="fdot" style="background:#E05A30"></div>Fitness</button>
+    <button class="filter-tag" onclick="filtrarCat('cb',this)"><div class="fdot" style="background:#7B2D8B"></div>Celebração</button>
+    <button class="filter-tag" onclick="filtrarCat('pr',this)"><div class="fdot" style="background:#2C6E49"></div>Profissões</button>
+  </div>
+
+  <div class="packs-grid" id="packsGrid">
+
+    <!-- DIA -->
+    <div class="pack-card" data-cat="ls" data-nome="dia bom dia boa noite rotina manha">
+      <div class="pack-thumb bg-beige">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#4A7DB5;color:white">good morning ☀️</span>
+        <span class="stk" style="background:white;color:var(--brown);border:2px solid var(--brown)">BOM DIA 🌅</span>
+        <span class="stk" style="background:var(--brown);color:white">hoje vai ser incrível</span>
+        <div class="stk-row"><span class="stk" style="background:var(--pink);color:white;font-size:0.72rem">boa noite 🌙</span><span class="muted">sweet dreams 🍌</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-ls">LIFESTYLE</div>
+        <div class="pack-name-row"><div class="pack-name">☀️🌙 Dia</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- TV/FILME/SÉRIE -->
+    <div class="pack-card" data-cat="ls" data-nome="tv filme serie netflix cinema maratona episodio">
+      <div class="pack-thumb bg-dark">
+        <button class="pack-fav fav-light">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#E8A030;color:white">netflix o'clock 🍿</span>
+        <span class="stk" style="background:white;color:#2C2C3E;border:2px solid #E8A030">MARATONA ATIVA 📺</span>
+        <span class="stk" style="background:#E8A030;color:white">mais um episódio 😅</span>
+        <div class="stk-row"><span class="stk" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);font-size:0.72rem">plot twist 😱</span><span class="muted-w">cinema night 🎬</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-ls">LIFESTYLE</div>
+        <div class="pack-name-row"><div class="pack-name">📺 TV/Filme/Série</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- MÚSICA -->
+    <div class="pack-card" data-cat="ls" data-nome="musica playlist fone som ritmo melodia">
+      <div class="pack-thumb bg-blue">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#4A7DB5;color:white">music is therapy 🎧</span>
+        <span class="stk" style="background:white;color:var(--brown);border:2px solid #4A7DB5">PLAYLIST NO PONTO 🎵</span>
+        <span class="stk" style="background:var(--brown);color:white">no fone e no mundo 🎶</span>
+        <div class="stk-row"><span class="stk" style="background:#4A7DB5;color:white;font-size:0.72rem">vibes certas ✨</span><span class="muted">currently on shuffle</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-ls">LIFESTYLE</div>
+        <div class="pack-name-row"><div class="pack-name">🎵 Música</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- LEITURA -->
+    <div class="pack-card" data-cat="ls" data-nome="leitura livro lendo bookworm biblioteca capitulo">
+      <div class="pack-thumb bg-beige">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:var(--brown);color:white">currently reading 📚</span>
+        <span class="stk" style="background:white;color:var(--brown);border:2px solid var(--brown)">MAIS UM CAPÍTULO 📖</span>
+        <span class="stk" style="background:var(--pink);color:white">livros > pessoas 🤭</span>
+        <div class="stk-row"><span class="stk" style="background:var(--brown);color:white;font-size:0.72rem">lendo demais 📚</span><span class="muted">bookworm mode 🐛</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-ls">LIFESTYLE</div>
+        <div class="pack-name-row"><div class="pack-name">📚 Leitura</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- PET -->
+    <div class="pack-card" data-cat="ls" data-nome="pet cachorro gato animal bichinho pata">
+      <div class="pack-thumb bg-sage">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#2C6E49;color:white">meu bichinho 🐾</span>
+        <span class="stk" style="background:white;color:var(--brown);border:2px solid #2C6E49">AMOR DE 4 PATAS 🐶</span>
+        <span class="stk" style="background:var(--brown);color:white">pet mom era 🐱</span>
+        <div class="stk-row"><span class="stk" style="background:#2C6E49;color:white;font-size:0.72rem">ele me escolheu 🐾</span><span class="muted">fur baby ✨</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-ls">LIFESTYLE</div>
+        <div class="pack-name-row"><div class="pack-name">🐾 Pet</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- BALÃO/FRASES -->
+    <div class="pack-card" data-cat="ls" data-nome="balao mensagem frases ironicas texto frase">
+      <div class="pack-thumb bg-beige">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:var(--brown);color:white">personagem principal 🎬</span>
+        <span class="stk" style="background:white;color:var(--brown);border:2px solid var(--brown)">NÃO É MEU PROBLEMA 🙃</span>
+        <span class="stk" style="background:var(--pink);color:white">vida boa 🌸</span>
+        <div class="stk-row"><span class="stk" style="background:var(--brown);color:white;font-size:0.72rem">fala sério 😒</span><span class="muted">soft life era ✨</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-ls">LIFESTYLE</div>
+        <div class="pack-name-row"><div class="pack-name">💬 Frases/Balão</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- AMOR -->
+    <div class="pack-card" data-cat="ls" data-nome="amor love relacionamento casal romance paixao">
+      <div class="pack-thumb bg-rose">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#C0507A;color:white">lover girl era 💕</span>
+        <span class="stk" style="background:white;color:#C0507A;border:2px solid #C0507A">APAIXONADA 🌹</span>
+        <span class="stk" style="background:var(--brown);color:white">meu favorito ♡</span>
+        <div class="stk-row"><span class="stk" style="background:#C0507A;color:white;font-size:0.72rem">date night 🌙</span><span class="muted">love is the answer 💌</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-ls">LIFESTYLE</div>
+        <div class="pack-name-row"><div class="pack-name">💕 Amor</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- LOOK/MAKE -->
+    <div class="pack-card" data-cat="bt" data-nome="look make maquiagem autocuidado beleza glow skin">
+      <div class="pack-thumb bg-pink">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#E8927C;color:white">makeup mode 💄</span>
+        <span class="stk" style="background:white;color:var(--brown);border:2px solid #E8927C">CUIDANDO DE MIM ✨</span>
+        <span class="stk" style="background:var(--brown);color:white">me amando 🌸</span>
+        <div class="stk-row"><span class="stk" style="background:#E8927C;color:white;font-size:0.72rem">dia de beleza 💅</span><span class="muted">glass skin 🪞</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-bt">BEAUTY & LOOK</div>
+        <div class="pack-name-row"><div class="pack-name">💄 Look/Make</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- FOOD AND DRINK -->
+    <div class="pack-card" data-cat="fd" data-nome="comida bebida cafe brunch almoco jantar drink">
+      <div class="pack-thumb bg-yellow">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:var(--brown);color:white">coffee first ☕</span>
+        <span class="stk" style="background:white;color:var(--brown);border:2px solid var(--brown)">HORA DO CAFÉ ☕</span>
+        <span class="stk" style="background:var(--orange);color:white">comendo bem 🥗</span>
+        <div class="stk-row"><span class="stk" style="background:var(--brown);color:white;font-size:0.72rem">brunch mode 🥐</span><span class="muted">matcha girl 🍵</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-fd">FOOD & DRINK</div>
+        <div class="pack-name-row"><div class="pack-name">🍵 Food and Drink</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- DOCES -->
+    <div class="pack-card" data-cat="fd" data-nome="doces sobremesa bolo chocolate candy sweet dessert">
+      <div class="pack-thumb bg-peach">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#C0507A;color:white">dessert first 🍰</span>
+        <span class="stk" style="background:white;color:var(--brown);border:2px solid #C0507A">CHOCOLATE THERAPY 🍫</span>
+        <span class="stk" style="background:var(--brown);color:white">hora do doce 🍭</span>
+        <div class="stk-row"><span class="stk" style="background:#C0507A;color:white;font-size:0.72rem">cake day 🎂</span><span class="muted">sweet tooth 🍬</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-fd">FOOD & DRINK</div>
+        <div class="pack-name-row"><div class="pack-name">🍰 Doces</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- DIETA E TREINO -->
+    <div class="pack-card" data-cat="ft" data-nome="dieta treino academia ginastica fitness exercicio">
+      <div class="pack-thumb bg-beige">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#E05A30;color:white">hora do treino 💪</span>
+        <span class="stk" style="background:white;color:var(--brown);border:2px solid #E05A30">SEM DESCULPAS 🔥</span>
+        <span class="stk" style="background:var(--orange);color:white">comendo limpo 🥗</span>
+        <div class="stk-row"><span class="stk" style="background:#E05A30;color:white;font-size:0.72rem">foco total 🎯</span><span class="muted">no days off 🏋️</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-ft">FITNESS</div>
+        <div class="pack-name-row"><div class="pack-name">💪 Dieta e Treino</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- DATAS COMEMORATIVAS -->
+    <div class="pack-card" data-cat="cb" data-nome="datas comemorativas aniversario natal reveillon pascoa">
+      <div class="pack-thumb bg-purple">
+        <button class="pack-fav fav-light">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#FF4477;color:white">it's my birthday 🎂</span>
+        <span class="stk" style="background:rgba(255,255,255,0.15);color:white;border:1.5px solid rgba(255,255,255,0.4)">FELIZ ANIVERSÁRIO 🎉</span>
+        <span class="stk" style="background:#FF4477;color:white">mais um ano 🥂</span>
+        <div class="stk-row"><span class="stk" style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.3);font-size:0.72rem">feliz natal 🎄</span><span class="muted-w">feliz ano novo ✨</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-cb">CELEBRAÇÃO</div>
+        <div class="pack-name-row"><div class="pack-name">🎂 Datas comemorativas</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- VERÃO/INVERNO -->
+    <div class="pack-card" data-cat="cb" data-nome="verao inverno frio calor estacao neve">
+      <div class="pack-thumb bg-purple2">
+        <button class="pack-fav fav-light">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#FF4477;color:white">summer vibes ☀️</span>
+        <span class="stk" style="background:rgba(255,255,255,0.15);color:white;border:1.5px solid rgba(255,255,255,0.4)">TEMPORADA DE FRIO 🧥</span>
+        <span class="stk" style="background:#FF4477;color:white">sol e calor ☀️</span>
+        <div class="stk-row"><span class="stk" style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.3);font-size:0.72rem">cozy season 🍂</span><span class="muted-w">hot cocoa 🍫</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-cb">CELEBRAÇÃO</div>
+        <div class="pack-name-row"><div class="pack-name">🌊❄️ Verão/Inverno</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- PRAIA/PISCINA -->
+    <div class="pack-card" data-cat="cb" data-nome="praia piscina verao sol mar biquini banho pool">
+      <div class="pack-thumb bg-teal">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#1A8080;color:white">beach please 🏖️</span>
+        <span class="stk" style="background:white;color:#1A8080;border:2px solid #1A8080">DIA DE PISCINA 🏊</span>
+        <span class="stk" style="background:var(--brown);color:white">sol na pele ☀️</span>
+        <div class="stk-row"><span class="stk" style="background:#1A8080;color:white;font-size:0.72rem">pool day 🌊</span><span class="muted">sun-kissed 🌞</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-cb">CELEBRAÇÃO</div>
+        <div class="pack-name-row"><div class="pack-name">🏖️ Praia/Piscina</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- VIAGEM -->
+    <div class="pack-card" data-cat="cb" data-nome="viagem travel turismo aviao mala destino ferias">
+      <div class="pack-thumb bg-blue">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#4A7DB5;color:white">wanderlust ✈️</span>
+        <span class="stk" style="background:white;color:#4A7DB5;border:2px solid #4A7DB5">MALA FEITA 🧳</span>
+        <span class="stk" style="background:var(--brown);color:white">viagem marcada 📍</span>
+        <div class="stk-row"><span class="stk" style="background:#4A7DB5;color:white;font-size:0.72rem">modo férias ✈️</span><span class="muted">vacation mode 🌴</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-cb">CELEBRAÇÃO</div>
+        <div class="pack-name-row"><div class="pack-name">✈️ Viagem</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- ADVOGADA -->
+    <div class="pack-card" data-cat="pr" data-nome="advogada direito juridico lei tribunal oab">
+      <div class="pack-thumb bg-navy">
+        <button class="pack-fav fav-light">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#C8A830;color:#1A2C4E">dra. em direito ⚖️</span>
+        <span class="stk" style="background:rgba(255,255,255,0.15);color:white;border:1.5px solid rgba(255,255,255,0.4)">ADVOGADA NA ÁREA 📜</span>
+        <span class="stk" style="background:#C8A830;color:#1A2C4E">na lei e na vida 💼</span>
+        <div class="stk-row"><span class="stk" style="background:rgba(255,255,255,0.2);color:white;border:1px solid rgba(255,255,255,0.3);font-size:0.72rem">ordem! 🔨</span><span class="muted-w">lawyer life ⚖️</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-pr">PROFISSÃO</div>
+        <div class="pack-name-row"><div class="pack-name">⚖️ Advogada</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- MÉDICA -->
+    <div class="pack-card" data-cat="pr" data-nome="medica medicina saude hospital clinica doutora plantao">
+      <div class="pack-thumb bg-blue">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#1A6090;color:white">doutora em campo 🩺</span>
+        <span class="stk" style="background:white;color:#1A6090;border:2px solid #1A6090">MEDICINA COM AMOR 💙</span>
+        <span class="stk" style="background:var(--brown);color:white">saúde em primeiro 🏥</span>
+        <div class="stk-row"><span class="stk" style="background:#1A6090;color:white;font-size:0.72rem">plantão mode 💊</span><span class="muted">doctor life 🩺</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-pr">PROFISSÃO</div>
+        <div class="pack-name-row"><div class="pack-name">🩺 Médica</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- PSICÓLOGA -->
+    <div class="pack-card" data-cat="pr" data-nome="psicologa psicologia terapia saude mental consultorio mente">
+      <div class="pack-thumb bg-lavender">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#6A4090;color:white">cuidando de mentes 🧠</span>
+        <span class="stk" style="background:white;color:#6A4090;border:2px solid #6A4090">TERAPIA TRANSFORMA 💜</span>
+        <span class="stk" style="background:var(--brown);color:white">saúde mental importa 🌿</span>
+        <div class="stk-row"><span class="stk" style="background:#6A4090;color:white;font-size:0.72rem">no divã 🛋️</span><span class="muted">psychology life 🧠</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-pr">PROFISSÃO</div>
+        <div class="pack-name-row"><div class="pack-name">🧠 Psicóloga</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- DENTISTA -->
+    <div class="pack-card" data-cat="pr" data-nome="dentista odontologia dente sorriso clinica oral">
+      <div class="pack-thumb bg-teal">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#1A8080;color:white">sorriso perfeito 😁</span>
+        <span class="stk" style="background:white;color:#1A8080;border:2px solid #1A8080">DENTISTA NA ÁREA 🦷</span>
+        <span class="stk" style="background:var(--brown);color:white">cuido do seu sorriso 🪥</span>
+        <div class="stk-row"><span class="stk" style="background:#1A8080;color:white;font-size:0.72rem">dente limpo 😄</span><span class="muted">dentist life 🦷</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-pr">PROFISSÃO</div>
+        <div class="pack-name-row"><div class="pack-name">🦷 Dentista</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- NUTRICIONISTA -->
+    <div class="pack-card" data-cat="pr" data-nome="nutricionista nutrologa nutricao alimentacao dieta saude">
+      <div class="pack-thumb bg-sage">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#2C6E49;color:white">comida é saúde 🥗</span>
+        <span class="stk" style="background:white;color:#2C6E49;border:2px solid #2C6E49">NUTRIÇÃO COM AMOR 🌿</span>
+        <span class="stk" style="background:var(--brown);color:white">comer bem é cuidado 🍎</span>
+        <div class="stk-row"><span class="stk" style="background:#2C6E49;color:white;font-size:0.72rem">seu prato, sua saúde 🥦</span><span class="muted">nutrition life 🥑</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-pr">PROFISSÃO</div>
+        <div class="pack-name-row"><div class="pack-name">🥗 Nutricionista</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- MANICURE -->
+    <div class="pack-card" data-cat="pr" data-nome="manicure unha esmalte nail nails beleza unhas">
+      <div class="pack-thumb bg-pink">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:#E8927C;color:white">unhas perfeitas 💅</span>
+        <span class="stk" style="background:white;color:#E8927C;border:2px solid #E8927C">MANICURE NA ÁREA 💅</span>
+        <span class="stk" style="background:var(--brown);color:white">fresh nails 🌸</span>
+        <div class="stk-row"><span class="stk" style="background:#E8927C;color:white;font-size:0.72rem">nail art de rainha 👑</span><span class="muted">nail artist 💎</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-pr">PROFISSÃO</div>
+        <div class="pack-name-row"><div class="pack-name">💅 Manicure</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+    <!-- CABELEREIRA -->
+    <div class="pack-card" data-cat="pr" data-nome="cabelereira cabelo hair salao beleza corte tintura">
+      <div class="pack-thumb bg-brown2">
+        <button class="pack-fav">♡</button><span class="pack-badge">20–30 stickers</span>
+        <span class="stk" style="background:var(--brown);color:white">cabelo bom é poder ✂️</span>
+        <span class="stk" style="background:white;color:var(--brown);border:2px solid var(--brown)">HAIR STYLIST 💇</span>
+        <span class="stk" style="background:#C0507A;color:white">transformo cabelos 🌟</span>
+        <div class="stk-row"><span class="stk" style="background:var(--brown);color:white;font-size:0.72rem">cabelereira de rainha 👑</span><span class="muted">hair is life 💇</span></div>
+      </div>
+      <div class="pack-bottom"><div class="pack-line pl-pr">PROFISSÃO</div>
+        <div class="pack-name-row"><div class="pack-name">✂️ Cabelereira</div><div class="pack-price">R$ 9,99</div></div>
+        <div class="pack-actions"><button class="btn-ver">Ver pack</button><button class="btn-add">+ Adicionar</button></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======== SOBRE ======== -->
+<div id="page-sobre" class="page">
+  <section style="max-width:700px;margin:0 auto;padding:80px 5%">
+    <p class="section-badge">Sobre</p>
+    <h1 class="section-title">Feito por uma criadora,<br><em>pra criadoras</em><span class="dot">.</span></h1>
+    <p style="color:var(--muted);line-height:1.8;font-size:0.95rem;margin-top:24px">A stickerie nasceu da vontade de ter stickers tipográficos bonitos, sem precisar criar do zero toda vez. Stickers feitos com cuidado, com paleta de cor, com intenção.<br><br>Cada pack é vendido como digital download — entrega imediata no seu email. Sem assinatura, sem mensalidade, sem complicação.</p>
+    <div style="margin-top:40px;padding:28px;background:var(--tan-light);border-radius:18px">
+      <p style="font-size:0.85rem;color:var(--muted)">📧 oi@stickerie.com</p>
+      <p style="font-size:0.85rem;color:var(--muted);margin-top:8px">📍 Feito com ♡ no Brasil</p>
+    </div>
+  </section>
+</div>
+
+<!-- ======== FAQ ======== -->
+<div id="page-faq" class="page">
+  <section style="max-width:700px;margin:0 auto;padding:80px 5%">
+    <p class="section-badge">FAQ</p>
+    <h1 class="section-title">Perguntas frequentes<span class="dot">.</span></h1>
+    <div style="margin-top:40px">
+      <div class="faq-item" onclick="toggleFaq(this)" style="border-top:1px solid var(--tan-light);padding:20px 0;cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center"><strong>Como recebo os stickers após a compra?</strong><span class="faq-icon" style="font-size:1.2rem;color:var(--pink)">+</span></div>
+        <p class="faq-answer" style="display:none;margin-top:12px;font-size:0.88rem;color:var(--muted);line-height:1.6">Após a confirmação do pagamento, você recebe um email com o link para download do arquivo ZIP. O processo é imediato!</p>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)" style="border-top:1px solid var(--tan-light);padding:20px 0;cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center"><strong>Funciona no Instagram e TikTok?</strong><span class="faq-icon" style="font-size:1.2rem;color:var(--pink)">+</span></div>
+        <p class="faq-answer" style="display:none;margin-top:12px;font-size:0.88rem;color:var(--muted);line-height:1.6">Sim! Os stickers têm fundo transparente em PNG, então funcionam perfeitamente no Instagram Stories, Reels, TikTok e qualquer outra plataforma.</p>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)" style="border-top:1px solid var(--tan-light);padding:20px 0;cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center"><strong>Posso usar comercialmente?</strong><span class="faq-icon" style="font-size:1.2rem;color:var(--pink)">+</span></div>
+        <p class="faq-answer" style="display:none;margin-top:12px;font-size:0.88rem;color:var(--muted);line-height:1.6">Os packs são para uso pessoal. Para uso comercial, entre em contato pelo oi@stickerie.com para uma licença especial.</p>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)" style="border-top:1px solid var(--tan-light);border-bottom:1px solid var(--tan-light);padding:20px 0;cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center"><strong>O bundle inclui todos os packs?</strong><span class="faq-icon" style="font-size:1.2rem;color:var(--pink)">+</span></div>
+        <p class="faq-answer" style="display:none;margin-top:12px;font-size:0.88rem;color:var(--muted);line-height:1.6">Sim! O bundle completo inclui todas as categorias com 300+ stickers, em PT e EN, com updates grátis para sempre.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ======== FOOTER ======== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">stickerie<span>.</span></div>
+      <p>Stickers feitos por uma criadora pra criadoras. Cada pack é vendido como digital download — entrega imediata.</p>
+      <div style="font-size:0.85rem;opacity:0.8">oi@stickerie.com</div>
+    </div>
+    <div class="footer-col">
+      <h5>Loja</h5>
+      <a href="#" onclick="navegar('catalogo')">Catálogo</a>
+      <a href="#">Bundle</a>
+      <a href="#">Novidades</a>
+    </div>
+    <div class="footer-col">
+      <h5>Ajuda</h5>
+      <a href="#" onclick="navegar('faq')">FAQ</a>
+      <a href="#">Como usar</a>
+      <a href="#">Licença</a>
+      <a href="#" onclick="navegar('sobre')">Sobre</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contato</h5>
+      <a href="#">oi@stickerie.com</a>
+      <a href="#">Suporte</a>
+      <a href="#">Newsletter</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 stickerie. Todos os direitos reservados.</span>
+    <span>Feito com ♡ no Brasil</span>
+  </div>
+</footer>
+
+<script>
+  function navegar(pagina) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const pg = document.getElementById('page-' + pagina);
+    if (pg) pg.classList.add('active');
+    document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('ativo'));
+    const pill = document.getElementById('pill-' + pagina);
+    if (pill) pill.classList.add('ativo');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobileMenu');
+    const ham = document.querySelector('.hamburger');
+    if (menu && ham && !menu.contains(e.target) && !ham.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+
+  function filtrarCat(cat, btn) {
+    document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.pack-card').forEach(card => {
+      card.style.display = (cat === 'todas' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  function filtrarBusca(q) {
+    const t = q.toLowerCase();
+    document.querySelectorAll('.pack-card').forEach(card => {
+      const nome = (card.dataset.nome || '').toLowerCase();
+      card.style.display = (!t || nome.includes(t)) ? '' : 'none';
+    });
+  }
+
+  function toggleFaq(item) {
+    const r = item.querySelector('.faq-answer');
+    const i = item.querySelector('.faq-icon');
+    const aberto = r.style.display === 'block';
+    r.style.display = aberto ? 'none' : 'block';
+    i.textContent = aberto ? '+' : '−';
+  }
+
+  document.querySelectorAll('.pack-fav').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const fav = this.textContent.trim() === '♥';
+      this.textContent = fav ? '♡' : '♥';
+      this.style.color = fav ? '' : '#E8927C';
+    });
+  });
+</script>
+</body>
+</html>
